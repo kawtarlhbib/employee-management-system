@@ -1,0 +1,1 @@
+export const BaseUrl = "http://localhost/employee_analyse/index.php";

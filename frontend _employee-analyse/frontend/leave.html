@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Leaves</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0f2f8;
+      --sidebar: #0b1742;
+      --accent: #2453ff;
+      --accent2: #00c9a7;
+      --card: #ffffff;
+      --text: #1a1d2e;
+      --muted: #8892a4;
+      --green: #16a34a;
+      --orange: #f59e0b;
+      --red: #ef4444;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--bg); display:flex; min-height:100vh; font-family:'DM Sans',sans-serif; color:var(--text); }
+
+    /* SIDEBAR */
+    .sidebar { width:240px; background:var(--sidebar); color:white; padding:28px 16px; display:flex; flex-direction:column; position:sticky; top:0; height:100vh; }
+    .logo { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; margin-bottom:36px; }
+    .logo span { color:var(--accent2); }
+    .menu { list-style:none; flex:1; }
+    .menu li { padding:13px 16px; border-radius:10px; margin-bottom:6px; cursor:pointer; transition:background 0.2s; font-size:14px; font-weight:500; display:flex; align-items:center; gap:10px; color:rgba(255,255,255,0.7); }
+    .menu li:hover { background:var(--accent); color:white; }
+    .menu li.active { background:var(--accent); color:white; font-weight:600; }
+    .menu-icon { font-size:16px; width:20px; text-align:center; }
+    .sidebar-bottom { border-top:1px solid rgba(255,255,255,0.1); padding-top:16px; }
+    #logoutBtn { background:none; border:none; color:rgba(255,255,255,0.6); cursor:pointer; font-size:14px; padding:13px 16px; font-family:inherit; display:flex; align-items:center; gap:10px; width:100%; border-radius:10px; transition:background 0.2s; }
+    #logoutBtn:hover { background:rgba(255,255,255,0.1); color:white; }
+
+    /* MAIN */
+    .main { flex:1; padding:28px; overflow-y:auto; }
+
+    /* TOPBAR */
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; }
+    .topbar h1 { font-family:'Syne',sans-serif; font-size:26px; font-weight:800; }
+    .topbar h1 span { color:var(--accent); }
+    .topbar-sub { font-size:14px; color:var(--muted); margin-top:4px; }
+
+    /* GRID */
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    @media(max-width:900px) { .grid { grid-template-columns:1fr; } }
+
+    /* CARDS */
+    .box { background:var(--card); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); }
+    .box-title { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+    .box-title .icon { font-size:20px; }
+
+    /* FORM */
+    .form-group { margin-bottom:16px; }
+    .form-group label { display:block; font-size:13px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width:100%; padding:10px 14px; border:1.5px solid #e2e6f0; border-radius:10px;
+      font-size:14px; font-family:inherit; outline:none; color:var(--text);
+      background:var(--bg); transition:border 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--accent); background:white; }
+    .form-group textarea { resize:vertical; min-height:80px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+    .btn-submit {
+      width:100%; padding:12px; background:var(--accent); color:white; border:none;
+      border-radius:10px; font-size:15px; font-weight:600; font-family:inherit;
+      cursor:pointer; transition:opacity 0.2s; margin-top:8px;
+    }
+    .btn-submit:hover { opacity:0.88; }
+    .btn-submit:disabled { opacity:0.5; cursor:not-allowed; }
+
+    #form-msg { margin-top:12px; font-size:13px; font-weight:600; text-align:center; display:none; padding:8px; border-radius:8px; }
+    #form-msg.success { background:#d4f7df; color:var(--green); }
+    #form-msg.error   { background:#ffe0e0; color:var(--red); }
+
+    /* LEAVES LIST */
+    .leave-item { background:var(--bg); border-radius:12px; padding:16px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; }
+    .leave-dates { font-size:14px; font-weight:600; }
+    .leave-dates span { font-size:12px; font-weight:400; color:var(--muted); display:block; margin-top:2px; }
+    .badge { padding:5px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+    .badge-pending  { background:#fff4d6; color:var(--orange); }
+    .badge-approved { background:#d4f7df; color:var(--green); }
+    .badge-rejected { background:#ffe0e0; color:var(--red); }
+
+    .empty-state { text-align:center; color:var(--muted); font-size:14px; padding:32px 0; }
+
+    /* SUMMARY CARDS */
+    .summary { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+    .sum-card { background:var(--card); border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow); }
+    .sum-card .label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; }
+    .sum-card .val { font-size:26px; font-weight:700; }
+    .sum-card.pending  .val { color:var(--orange); }
+    .sum-card.approved .val { color:var(--green); }
+    .sum-card.rejected .val { color:var(--red); }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo"> Nova<span>Solution</span></div>
+  <ul class="menu">
+    <li onclick="window.location.href='dashboard_employee.html'"><span class="menu-icon">⊞</span> Dashboard</li>
+    <!-- <li onclick="window.location.href='dashboard_employee.html'"><span class="menu-icon">📅</span> Attendance</li>
+    <li onclick="window.location.href='dashboard_employee.html'"><span class="menu-icon">✓</span> My Tasks</li>
+    <li onclick="window.location.href='dashboard_employee.html'"><span class="menu-icon">📊</span> Performance</li>
+    <li onclick="window.location.href='dashboard_employee.html'"><span class="menu-icon">🔮</span> Prediction</li> -->
+    <li class="active"><span class="menu-icon">📋</span> Leaves</li>
+    <li onclick="window.location.href='dashboard_employee.html'"><span class="menu-icon">👤</span> Profile</li>
+  </ul>
+  <div class="sidebar-bottom">
+    <button id="logoutBtn"><span class="menu-icon">⏻</span> Logout</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div>
+      <h1>My <span>Leaves</span></h1>
+      <div class="topbar-sub">Manage your leave requests</div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <div class="sum-card pending">
+      <div class="label">Pending</div>
+      <div class="val" id="count-pending">—</div>
+    </div>
+    <div class="sum-card approved">
+      <div class="label">Approved</div>
+      <div class="val" id="count-approved">—</div>
+    </div>
+    <div class="sum-card rejected">
+      <div class="label">Rejected</div>
+      <div class="val" id="count-rejected">—</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- FORM -->
+    <div class="box">
+      <div class="box-title"><span class="icon">📝</span> New Leave Request</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Start Date</label>
+          <input type="date" id="start-date" />
+        </div>
+        <div class="form-group">
+          <label>End Date</label>
+          <input type="date" id="end-date" />
+        </div>
+      </div>
+
+      <button class="btn-submit" id="submitBtn" onclick="submitLeave()">Submit Request</button>
+      <div id="form-msg"></div>
+    </div>
+
+    <!-- LIST -->
+    <div class="box">
+      <div class="box-title"><span class="icon">📋</span> My Requests</div>
+      <div id="leaves-list">
+        <div class="empty-state">Loading...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import  { BaseUrl } from "../config/config.js";
+
+
+const user = JSON.parse(localStorage.getItem("user"));
+if (!user || !user.id) window.location.href = "login.html";
+
+// Set min date to today
+const today = new Date().toISOString().split("T")[0];
+document.getElementById("start-date").min = today;
+document.getElementById("end-date").min = today;
+
+// Load leaves
+async function loadLeaves() {
+  try {
+    const res  = await fetch(`${BaseUrl}?url=leave/getByEmployee&user_id=${user.id}`);
+    const data = await res.json();
+    const leaves = (data.status === 200 && data.data !== "empty") ? data.data : [];
+
+    // Summary counts
+    document.getElementById("count-pending").textContent  = leaves.filter(l => l.status === "pending").length;
+    document.getElementById("count-approved").textContent = leaves.filter(l => l.status === "approved").length;
+    document.getElementById("count-rejected").textContent = leaves.filter(l => l.status === "rejected").length;
+
+    const list = document.getElementById("leaves-list");
+    if (leaves.length === 0) {
+      list.innerHTML = `<div class="empty-state">No leave requests yet.</div>`;
+      return;
+    }
+
+    list.innerHTML = leaves.map(l => {
+      const badgeClass = `badge-${l.status}`;
+      const days = Math.ceil((new Date(l.end_date) - new Date(l.start_date)) / (1000*60*60*24)) + 1;
+      return `
+        <div class="leave-item">
+          <div class="leave-dates">
+            ${l.start_date} → ${l.end_date}
+            <span>${days} day${days > 1 ? "s" : ""} • Requested ${l.created_at?.split(" ")[0] || ""}</span>
+          </div>
+          <span class="badge ${badgeClass}">${l.status.charAt(0).toUpperCase() + l.status.slice(1)}</span>
+        </div>
+      `;
+    }).join("");
+
+  } catch(err) {
+    console.error("Leave fetch error:", err);
+  }
+}
+
+// Submit leave
+window.submitLeave = async function() {
+  const start = document.getElementById("start-date").value;
+  const end   = document.getElementById("end-date").value;
+  const msg   = document.getElementById("form-msg");
+  const btn   = document.getElementById("submitBtn");
+
+  if (!start || !end) {
+    msg.textContent = "Please fill in both dates.";
+    msg.className = "error"; msg.style.display = "block";
+    return;
+  }
+  if (end < start) {
+    msg.textContent = "End date must be after start date.";
+    msg.className = "error"; msg.style.display = "block";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Submitting...";
+
+  try {
+    const res  = await fetch(`${BaseUrl}?url=leave/create`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id: user.id,    type: "annual",
+    reason: "Personal leave",start, end })
+    });
+    const data = await res.json();
+
+    if (data.status === 201) {
+      msg.textContent = "Leave request submitted successfully!";
+      msg.className = "success"; msg.style.display = "block";
+      document.getElementById("start-date").value = "";
+      document.getElementById("end-date").value   = "";
+      loadLeaves();
+    } else {
+      msg.textContent = data.error || "Something went wrong.";
+      msg.className = "error"; msg.style.display = "block";
+    }
+  } catch(err) {
+    msg.textContent = "Connection error.";
+    msg.className = "error"; msg.style.display = "block";
+  }
+
+  btn.disabled = false;
+  btn.textContent = "Submit Request";
+  setTimeout(() => { msg.style.display = "none"; }, 4000);
+};
+
+// Logout
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem("user");
+  window.location.href = "login.html";
+});
+
+loadLeaves();
+</script>
+</body>
+</html>

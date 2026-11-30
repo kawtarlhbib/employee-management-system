@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> give Tasks</title>
+    <style>
+         :root {
+      --bg: #f0f2f8;
+      --sidebar: #0b1742;
+      --accent: #2453ff;
+      --accent2: #00c9a7;
+      --card: #ffffff;
+      --text: #1a1d2e;
+      --muted: #8892a4;
+      --green: #16a34a;
+      --orange: #f59e0b;
+      --red: #ef4444;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:rgb(241, 240, 240); display:flex; min-height:100vh; font-family:'DM Sans',sans-serif; color:var(--text); }
+
+    /* SIDEBAR */
+    .sidebar { width:240px; background:var(--sidebar); color:white; padding:28px 16px; display:flex; flex-direction:column; position:sticky; top:0; height:100vh; }
+    .logo { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; margin-bottom:36px; }
+    .logo span { color:var(--accent2); }
+    .menu { list-style:none; flex:1; }
+    .menu li { padding:13px 16px; border-radius:10px; margin-bottom:6px; cursor:pointer; transition:background 0.2s; font-size:14px; font-weight:500; display:flex; align-items:center; gap:10px; color:rgba(255,255,255,0.7); }
+    .menu li:hover { background:var(--accent); color:white; }
+    .menu li.active { background:var(--accent); color:white; font-weight:600; }
+    .menu-icon { font-size:16px; width:20px; text-align:center; }
+    .sidebar-bottom { border-top:1px solid rgba(255,255,255,0.1); padding-top:16px; }
+    #logoutBtn { background:none; border:none; color:rgba(255,255,255,0.6); cursor:pointer; font-size:14px; padding:13px 16px; font-family:inherit; display:flex; align-items:center; gap:10px; width:100%; border-radius:10px; transition:background 0.2s; }
+    #logoutBtn:hover { background:rgba(255,255,255,0.1); color:white; }
+
+    /* MAIN */
+    .main { flex:1; padding:28px; overflow-y:auto; }
+
+    /* TOPBAR */
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; }
+    .topbar h1 { font-family:'Syne',sans-serif; font-size:26px; font-weight:800; }
+    .topbar h1 span { color:var(--accent); }
+    .topbar-sub { font-size:14px; color:var(--muted); margin-top:4px; }
+
+.login_form{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:rgb(218, 217, 216);
+    margin-top: 100px;
+    margin-bottom: 100px;
+    margin-left: 50px;
+}
+
+.login_form h3{
+    font-size:40px;
+    margin-bottom:10px;
+    color:#1e3a8a;
+}
+
+.login_form p{
+    margin-bottom:30px;
+    color:gray;
+}
+
+form{
+    width:350px;
+    display:flex;
+    flex-direction:column;
+}
+
+form input{
+    margin-bottom:20px;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+}
+
+form button{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+form button:hover{
+    background:#1d4ed8;
+}</style>
+</head>
+<body>
+    <div class="sidebar">
+  <div class="logo">⚡ Tech<span>Vision</span></div>
+  <ul class="menu">
+    <li onclick="window.location.href='dashboard_responsable.html'"><span class="menu-icon">⊞</span> Dashboard</li>
+
+    <li class="active"><span class="menu-icon">📋</span> tasks</li>
+    
+  </ul>
+  <div class="sidebar-bottom">
+    <button id="logoutBtn"><span class="menu-icon">⏻</span> Logout</button>
+  </div>
+</div>
+<!-- main -->
+ <div class="login_form">
+    <h3>Create Tasks</h3>
+    <p>Demande Tasks</p>
+    <form id="loginForm">
+        <label>username</label>
+        <input type="text" placeholder="username" id="username">
+           <label>task</label>
+        <input type="text" placeholder="task" id="task">
+        <button class="button" value="submit">demande</button>
+        
+    </form>
+ </div>
+
+    <script type="module">
+import { BaseUrl } from "../config/config.js";
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const title = document.getElementById("task").value;
+
+    // البحث عن الموظف حسب الاسم
+    const usersRes = await fetch(`${BaseUrl}?url=users/getAll`);
+    const usersData = await usersRes.json();
+
+    const employee = usersData.data.find(
+        u => u.name.toLowerCase() === username.toLowerCase()
+    );
+
+    if (!employee) {
+        alert("Employee not found");
+        return;
+    }
+
+    const response = await fetch(`${BaseUrl}?url=task/create`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            user_id: employee.id,
+            title: title,
+            deadline: "2026-12-31"
+        })
+    });
+
+    const result = await response.json();
+
+    if (result.status === 201) {
+        alert("Task created successfully");
+        document.getElementById("loginForm").reset();
+    } else {
+        alert("Error creating task");
+    }
+});
+  function submitTasks(){
+    
+  if (!email || !password) {
+    errorMsg.textContent = 'Veuillez remplir tous les champs.';
+    errorMsg.style.display = 'block';
+    return;
+  }
+   if (data.status === 201) {
+      msg.textContent = "Leave request submitted successfully!";
+      msg.className = "success"; msg.style.display = "block";
+
+  }
+ }
+ submitTasks();
+
+ </script>
+</body>
+</html>

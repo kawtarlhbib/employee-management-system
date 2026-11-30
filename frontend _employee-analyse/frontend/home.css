@@ -1,0 +1,232 @@
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* RESET */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body{
+    font-family: 'Poppins', sans-serif;
+    background: #f5f9ff;
+    color: #1e293b;
+}
+
+/* NAVBAR */
+.navbar{
+    width: 100%;
+    height: 70px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 80px;
+
+    background: white;
+
+    position: fixed;
+    top: 0;
+
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+
+    z-index: 1000;
+    margin-bottom: 20px;
+}
+
+/* LOGO */
+.logo{
+    color: #2563eb;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* LINKS */
+.nav-links{
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: #334155;
+    font-size: 16px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+
+
+
+/* LOGIN BUTTON */
+.login-btn{
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.login-btn:hover{
+    background: #1d4ed8;
+}
+
+/* HOME */
+.home{
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 120px 80px 50px;
+}
+
+/* CONTAINER */
+.container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 80px;
+}
+
+/* TEXT */
+.home-text{
+    flex: 1;
+}
+
+.home-text h1{
+    font-size: 65px;
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+
+    color: #0f172a;
+}
+
+.home-text p{
+    font-size: 18px;
+    line-height: 1.8;
+
+    color: #64748b;
+
+    margin-bottom: 35px;
+}
+
+/* BUTTONS */
+.buttons{
+    display: flex;
+    gap: 20px;
+}
+
+.buttons button{
+    padding: 15px 30px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+/* GET STARTED */
+.buttons button:first-child{
+    background: #2563eb;
+    color: white;
+}
+
+.buttons button:first-child:hover{
+    background: #1d4ed8;
+}
+
+/* LEARN MORE */
+.buttons button:last-child{
+    background: white;
+    color: #2563eb;
+
+    border: 2px solid #2563eb;
+}
+
+
+
+/* IMAGE */
+.home_image{
+    flex: 1;
+}
+
+.home_image img{
+    width: 100%;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* FLOAT ANIMATION */
+
+
+/* FEATURES */
+
+
+/* CARDS */
+.cards{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+
+    flex-wrap: wrap;
+}
+
+/* CARD */
+.card{
+    width: 300px;
+
+    background: white;
+
+    padding: 40px 30px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+
+    transition: 0.3s;
+}
+
+
+
+.card h3{
+    margin-bottom: 20px;
+
+    color: #2563eb;
+}
+
+.card p{
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+footer{
+    text-align: center;
+
+    padding: 30px;
+
+    background: white;
+
+    color: #64748b;
+}

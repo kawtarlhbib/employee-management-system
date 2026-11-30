@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0f2f8;
+      --surface: #ffffff;
+      --surface2: #f0f2f8;
+      --border: #e2e6f0;
+      --accent: #2453ff;
+      --accent2: #00c9a7;
+      --green: #16a34a;
+      --orange: #f59e0b;
+      --red: #ef4444;
+      --text: #1a1d2e;
+      --muted: #8892a4;
+      --font: 'DM Sans', sans-serif;
+      --mono: 'DM Mono', monospace;
+      --sidebar: #0b1742;
+      --shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 220px;
+      background: var(--sidebar);
+      border-right: none;
+      padding: 28px 16px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+      margin-bottom: 36px;
+      padding-left: 8px;
+    }
+
+    .menu { list-style: none; flex: 1; }
+
+    .menu li {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu li:hover { background: var(--accent); color: white; }
+    .menu li.active { background: var(--accent); color: white; font-weight: 600; }
+
+    .menu-icon { font-size: 16px; }
+
+    .logout {
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+    .logout:hover { color: white; }
+
+    /* MAIN */
+    .main {
+      margin-left: 220px;
+      flex: 1;
+      padding: 28px 32px;
+      overflow-y: auto;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .topbar h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .topbar h1 span { color: var(--accent); }
+
+    .month-filter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .month-filter label { font-size: 13px; color: var(--muted); }
+
+    .month-filter select {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 13px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: none;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    .card-value {
+      font-size: 28px;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+
+    .card-value.green { color: var(--green); }
+    .card-value.blue  { color: var(--accent); }
+    .card-value.orange{ color: var(--orange); }
+    .card-value.purple{ color: var(--accent2); }
+    .card-value.red   { color: var(--red); }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .box {
+      background: var(--surface);
+      border: none;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .box h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* TASKS TABLE */
+    table { width: 100%; border-collapse: collapse; }
+
+    table th {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 0 12px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table td {
+      padding: 13px 12px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    table tr:last-child td { border-bottom: none; }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .pill-done     { background: rgba(34,211,160,0.12); color: var(--green); }
+    .pill-progress { background: rgba(251,146,60,0.12); color: var(--orange); }
+    .pill-pending  { background: rgba(248,113,113,0.12); color: var(--red); }
+
+    .deadline-late { color: var(--red); font-size: 12px; }
+    .deadline-ok   { color: var(--muted); font-size: 12px; }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ATTENDANCE */
+    .att-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .att-item:last-child { border-bottom: none; }
+    .att-date { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+
+    /* PERFORMANCE */
+    .perf-score {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 16px 0;
+    }
+
+    .score-ring {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      font-family: var(--mono);
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .score-ring.good   { border-color: var(--green); color: var(--green); }
+    .score-ring.medium { border-color: var(--orange); color: var(--orange); }
+    .score-ring.bad    { border-color: var(--red); color: var(--red); }
+
+    .alert-tag {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .perf-list { margin-top: 12px; }
+    .perf-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .perf-row:last-child { border-bottom: none; }
+    .perf-row span:last-child { color: var(--text); font-family: var(--mono); }
+
+    /* PREDICTION */
+    .prediction-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .pred-icon { font-size: 40px; margin-bottom: 10px; }
+
+    .pred-risk {
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .pred-msg { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* LOADING */
+    .loading { color: var(--muted); font-size: 13px; text-align: center; padding: 20px; }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    @media(max-width: 1100px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .grid, .grid2 { grid-template-columns: 1fr; }
+    }
+
+    @media(max-width: 700px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 16px; }
+    }
+  .status-select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #dde3f0;
+  background: #f0f2f8;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+}
+.status-select:focus {
+  border-color: #4f8eff;
+}
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" style="color:white">
+  <div class="logo" style="color:white"> NovaSolution</div>
+  <ul class="menu">
+    <li class="active"><span class="menu-icon">⊞</span> Dashboard</li>
+    <!-- <li><span class="menu-icon">📅</span> Attendance</li> -->
+    <!-- <li><span class="menu-icon">✓</span> My Tasks</li>
+    <li><span class="menu-icon">📊</span> Performance</li>
+    <li><span class="menu-icon">🔮</span> Prediction</li> -->
+  <li onclick="window.location.href='leave.html'">
+  <span class="menu-icon">📋</span> Leaves
+</li>
+    
+  </ul>
+  <div class="logout">🚪 Logout</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <h1>Welcome, <span id="username">—</span></h1>
+    <div class="month-filter">
+      <label>Filter by month:</label>
+      <select id="monthSelect"></select>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards">
+    <div class="card">
+      <div class="card-label">Attendance Rate</div>
+      <div class="card-value green" id="card-attendance">—</div>
+      <div class="card-sub" id="card-attendance-sub">Loading...</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Tasks</div>
+      <div class="card-value blue" id="card-tasks">—</div>
+      <div class="card-sub" id="card-tasks-sub">Loading...</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Performance Score</div>
+      <div class="card-value orange" id="card-score">—</div>
+      <div class="card-sub" id="card-score-sub">Loading...</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Risk Level</div>
+      <div class="card-value purple" id="card-risk">—</div>
+      <div class="card-sub" id="card-risk-sub">Loading...</div>
+    </div>
+  </div>
+
+  <!-- ROW 1: Tasks + Attendance -->
+  <div class="grid">
+    <div class="box">
+      <div class="box-header">
+        <h2>My Tasks</h2>
+        <span class="badge" id="task-count" style="background:rgba(79,142,255,0.12);color:var(--accent)">0 tasks</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Deadline</th>
+          </tr>
+        </thead>
+        <tbody id="tasks-body">
+          <tr><td colspan="3" class="loading">Loading tasks...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box">
+      <div class="box-header">
+        <h2>Recent Attendance</h2>
+        <span class="badge" id="att-count" style="background:rgba(34,211,160,0.12);color:var(--green)">0 records</span>
+      </div>
+      <div id="attendance-box">
+        <div class="loading">Loading attendance...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Performance + Prediction -->
+  <div class="grid2">
+    <div class="box">
+      <div class="box-header">
+        <h2>Performance</h2>
+      </div>
+      <div class="perf-score">
+        <div class="score-ring" id="score-ring">—</div>
+        <div class="alert-tag" id="alert-tag">—</div>
+      </div>
+      <div class="perf-list" id="perf-list"></div>
+    </div>
+
+    <div class="box">
+      <div class="box-header">
+        <h2>Prediction</h2>
+      </div>
+      <div class="prediction-box" id="prediction-box">
+        <div class="loading">Loading prediction...</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script type="module">
+import  { BaseUrl } from "../config/config.js";
+
+// Détecte si c'est le manager qui consulte un employé
+const urlParams = new URLSearchParams(window.location.search);
+const viewId = urlParams.get("view");
+
+let user;
+if (viewId) {
+    user = JSON.parse(localStorage.getItem("viewed_employee"));
+    document.querySelector(".topbar").insertAdjacentHTML("afterbegin", `
+        <button onclick="window.location.href='dashboard_responsable.html'" 
+          style="background:var(--accent);color:white;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:600;margin-right:12px;">
+          ← Back
+        </button>
+    `);
+} else {
+    user = JSON.parse(localStorage.getItem("user"));
+    if (!user || !user.id) window.location.href = "login.html";
+}
+
+document.getElementById("username").textContent = user.name || "Employee";
+
+// Month filter setup
+const monthSelect = document.getElementById("monthSelect");
+const now = new Date();
+for (let i = 0; i < 6; i++) {
+  const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+  const val = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+  const label = d.toLocaleString('default', { month: 'long', year: 'numeric' });
+  const opt = document.createElement("option");
+  opt.value = val; opt.textContent = label;
+  if (i === 0) opt.selected = true;
+  monthSelect.appendChild(opt);
+}
+
+monthSelect.addEventListener("change", () => loadAll());
+
+// ---- LOAD ALL — fetch once, compute everything ----
+async function loadAll() {
+  const [year, month] = monthSelect.value.split("-");
+
+  // Fetch attendance + tasks en parallèle
+  const [attRes, taskRes] = await Promise.all([
+    fetch(`${BaseUrl}?url=attendance/get&user_id=${user.id}`).then(r => r.json()).catch(() => null),
+    fetch(`${BaseUrl}?url=task/get&user_id=${user.id}`).then(r => r.json()).catch(() => null),
+  ]);
+
+  const allAttendance = (attRes?.status === 200 && attRes.data !== "empty") ? attRes.data : [];
+  const allTasks      = (taskRes?.status === 200 && taskRes.data !== "empty") ? taskRes.data : [];
+
+  // Filtrer par mois sélectionné
+  const attMonth  = allAttendance.filter(r => { const d = new Date(r.date); return d.getFullYear() == year && (d.getMonth()+1) == month; });
+  // affiche toutes les tasks sans filtre ✅
+  const taskMonth = allTasks;
+
+  renderAttendance(attMonth);
+  renderTasks(taskMonth);
+  const score = computePerformance(attMonth, taskMonth);
+  computePrediction(score);
+}
+
+// ---- ATTENDANCE ----
+function renderAttendance(filtered) {
+  const box = document.getElementById("attendance-box");
+  const total   = filtered.length;
+  const present = filtered.filter(r => r.status === "present" || r.status === "late").length;
+  const pct     = total > 0 ? Math.round((present / total) * 100) : 0;
+
+  document.getElementById("card-attendance").textContent = total > 0 ? pct + "%" : "—";
+  document.getElementById("card-attendance-sub").textContent = total > 0 ? `${present}/${total} days present` : "No data";
+  document.getElementById("att-count").textContent = `${total} records`;
+
+  if (total === 0) { box.innerHTML = `<div class="empty-state">No attendance records this month.</div>`; return; }
+
+  box.innerHTML = "";
+  filtered.slice(0, 8).forEach(r => {
+    const color = r.status === "present" ? "var(--green)" : r.status === "late" ? "var(--orange)" : "var(--red)";
+    const item = document.createElement("div");
+    item.className = "att-item";
+    item.innerHTML = `<span class="att-date">${r.date}</span><span style="color:${color};font-weight:600;font-size:12px;text-transform:uppercase">${r.status}</span>`;
+    box.appendChild(item);
+  });
+}
+
+// ---- TASKS ----
+function renderTasks(filtered) {
+  const tbody = document.getElementById("tasks-body");
+  const done  = filtered.filter(r => r.status === "done").length;
+
+  document.getElementById("card-tasks").textContent = filtered.length > 0 ? `${done}/${filtered.length}` : "—";
+  document.getElementById("card-tasks-sub").textContent = filtered.length > 0 ? `${done} completed` : "No data";
+  document.getElementById("task-count").textContent = `${filtered.length} tasks`;
+
+  if (filtered.length === 0) { 
+    tbody.innerHTML = `<tr><td colspan="3" class="empty-state">No tasks this month.</td></tr>`; 
+    return; 
+  }
+
+  tbody.innerHTML = "";
+  filtered.forEach(task => {
+    const isLate    = new Date(task.deadline) < new Date() && task.status !== "done";
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${task.title || "Task #" + task.id}</td>
+      <td>
+        <select class="status-select" data-id="${task.id}" onchange="updateStatus(this)">
+          <option value="pending"     ${task.status === "pending"     ? "selected" : ""}>Pending</option>
+          <option value="in_progress" ${task.status === "in_progress" ? "selected" : ""}>In Progress</option>
+          <option value="done"        ${task.status === "done"        ? "selected" : ""}>Done</option>
+        </select>
+      </td>
+      <td><span class="${isLate ? "deadline-late" : "deadline-ok"}">${task.deadline}${isLate ? " ⚠" : ""}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+window.updateStatus = async function(select) {
+  const id     = select.dataset.id;
+  const status = select.value;
+
+  try {
+    const res = await fetch(`${BaseUrl}?url=task/update&id=${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: status })
+    });
+    const data = await res.json();
+    if (data.status === 200) {
+      loadAll(); // recharge pour recalculer performance
+    }
+  } catch(err) {
+    console.error("Update status error:", err);
+  }
+}
+
+// ---- PERFORMANCE — calculé depuis attendance + tasks du mois ----
+// ---- PERFORMANCE — calculé depuis attendance + tasks du mois ----
+function computePerformance(attMonth, taskMonth) {
+  const late        = attMonth.filter(r => r.status === "late").length;
+  const absent      = attMonth.filter(r => r.status === "absent" || r.status === "absente").length;
+  const delayed     = taskMonth.filter(r => new Date(r.deadline) < new Date() && r.status !== "done").length;
+
+  const score = Math.max(0, Math.min(100, 100 - (late * 5) - (absent * 10) - (delayed * 3)));
+
+  const ring     = document.getElementById("score-ring");
+  const alertTag = document.getElementById("alert-tag");
+  const perfList = document.getElementById("perf-list");
+
+  ring.textContent = score + "%";
+  document.getElementById("card-score").textContent = score + "%";
+
+  if (score >= 75) {
+    ring.className = "score-ring good";
+    alertTag.textContent = "✓ Good Performance";
+    alertTag.style.cssText = "background:rgba(22,163,74,0.1);color:var(--green)";
+    document.getElementById("card-score").className = "card-value green";
+    document.getElementById("card-score-sub").textContent = "On track";
+  } else if (score >= 50) {
+    ring.className = "score-ring medium";
+    alertTag.textContent = "⚠ Needs Improvement";
+    alertTag.style.cssText = "background:rgba(245,158,11,0.1);color:var(--orange)";
+    document.getElementById("card-score").className = "card-value orange";
+    document.getElementById("card-score-sub").textContent = "Monitor closely";
+  } else {
+    ring.className = "score-ring bad";
+    alertTag.textContent = "✗ High Risk";
+    alertTag.style.cssText = "background:rgba(239,68,68,0.1);color:var(--red)";
+    document.getElementById("card-score").className = "card-value red";
+    document.getElementById("card-score-sub").textContent = "Action needed";
+  }
+
+  perfList.innerHTML = `
+    <div class="perf-row"><span>Late arrivals</span><span>${late}</span></div>
+    <div class="perf-row"><span>Absences</span><span>${absent}</span></div>
+    <div class="perf-row"><span>Delayed tasks</span><span>${delayed}</span></div>
+  `;
+
+  return score;
+}
+
+// ---- PREDICTION — calculé depuis tout l'historique ----
+// ---- PREDICTION — utilise le même score que la carte "Performance Score" ----
+function computePrediction(score) {
+  const box = document.getElementById("prediction-box");
+
+  let risk, message, icon, color;
+  if (score >= 80) {
+    risk = "low"; icon = "🛡️"; color = "var(--green)";
+    message = "Stable employee. Keep up the good work!";
+  } else if (score >= 60) {
+    risk = "medium"; icon = "⚠️"; color = "var(--orange)";
+    message = "Some issues detected. Attention needed on attendance and tasks.";
+  } else {
+    risk = "high"; icon = "🚨"; color = "var(--red)";
+    message = "High risk of absenteeism. Immediate action recommended.";
+  }
+
+  box.innerHTML = `
+    <div class="pred-icon">${icon}</div>
+    <div class="pred-risk" style="color:${color}">${risk.toUpperCase()} RISK</div>
+    <div class="pred-msg">${message}</div>
+  `;
+
+  document.getElementById("card-risk").textContent = risk.charAt(0).toUpperCase() + risk.slice(1);
+  document.getElementById("card-risk").style.color = color;
+  document.getElementById("card-risk-sub").textContent = message;
+}
+
+loadAll();
+</script>
+
+</body>
+</html>
