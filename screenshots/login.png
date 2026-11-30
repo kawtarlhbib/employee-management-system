@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- saved from url=(0070)http://127.0.0.1:5500/frontend%20_employee-analyse/frontend/login.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <link rel="stylesheet" href="./login_files/login.css">
+<div id="uuidMachine">6864cdc0-816a-493c-9f5d-db4596d9c51b</div></head>
+<body>
+    
+  <div class="login_container">
+      
+        <div class="login_image">
+          <img src="./login_files/login.jpeg">
+        </div>
+            
+        <div class="login_form">
+            <h2>Welcome Back</h2>
+            <p>please sign in your account</p>
+            <form id="loginForm">
+                <input type="email" placeholder="email" id="email">
+                <input type="password" placeholder="password" id="password">
+                <button type="button" onclick="handleLogin()">login</button>
+                <p id="errorMsg" style="display:none; color:red;"></p>
+            </form>
+         </div>
+<script>
+async function handleLogin() {
+  const email    = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const errorMsg = document.getElementById('errorMsg');
+
+  if (!email || !password) {
+    errorMsg.textContent = 'Veuillez remplir tous les champs.';
+    errorMsg.style.display = 'block';
+    return;
+  }
+
+  try {
+    const response = await fetch('http://127.0.0.1/employee_analyse/index.php?url=users/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await response.json();
+
+    if (data.status === 200) {
+      localStorage.setItem('user_id',   data.user.id);
+      localStorage.setItem('user_name', data.user.name);
+      localStorage.setItem('user_role', data.user.role);
+      localStorage.setItem('user', JSON.stringify(data.user));
+
+      if (data.user.role === 'responsable') {
+        window.location.href = 'dashboard_responsable.html';
+      } else if (data.user.role === 'employee') {
+        window.location.href = 'dashboard_employee.html';
+      }
+    } else {
+      errorMsg.textContent = data.error || 'Email ou mot de passe incorrect.';
+      errorMsg.style.display = 'block';
+    }
+
+  } catch (err) {
+    errorMsg.textContent = 'Erreur de connexion au serveur.';
+    errorMsg.style.display = 'block';
+    console.error(err);
+  }
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+</script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</div></body></html>
