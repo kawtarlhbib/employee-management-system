@@ -26,9 +26,6 @@ $action  = $url[1] ?? null;
 $method = $_SERVER['REQUEST_METHOD'];
 $data = json_decode(file_get_contents("php://input"));
 
-// ADD THIS TEMPORARILY
-error_log(print_r($data, true));
-file_put_contents("debug.txt", file_get_contents("php://input"));
 // attendance 
 if($resource == "attendance"){
 

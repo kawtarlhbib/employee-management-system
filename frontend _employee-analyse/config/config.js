@@ -1,1 +1,1 @@
-export const BaseUrl = "http://localhost/employee_analyse/index.php";
+export const BaseUrl = "http://localhost/employee_management_system/backend_employee_analyse/index.php";
